@@ -22,6 +22,7 @@
     <div id="zivik" class="mensaje-final">Zivik pega una retri bro</div>
 
     <script>
+        // Variables corregidas con el signo "="
         const consola = document.getElementById('consola');
         const barra = document.getElementById('barra');
         const zivikMsg = document.getElementById('zivik');
@@ -41,20 +42,20 @@
 
         function animar() {
             if (ancho < 100) {
-                // Aumenta la barra de carga
-                ancho += Math.random() * 2;
+                // Aumenta la barra de carga aleatoriamente
+                ancho += Math.random() * 3;
                 if (ancho > 100) ancho = 100;
                 barra.style.width = ancho + "%";
                 
-                // Muestra los mensajes de consola gradualmente
+                // Muestra los mensajes de consola según el progreso
                 if (ancho > (i + 1) * 20 && i < mensajes.length) {
                     consola.innerHTML += mensajes[i] + "<br>";
                     consola.scrollTop = consola.scrollHeight;
                     i++;
                 }
-                setTimeout(animar, 100);
+                setTimeout(animar, 150);
             } else {
-                // Finalización de la broma
+                // Finalización y mensaje para Zivik
                 statusTxt.style.display = 'none';
                 document.getElementById('progreso').style.display = 'none';
                 tituloTxt.innerText = "¡MENSAJE RECIBIDO!";
@@ -63,7 +64,7 @@
             }
         }
 
-        // Inicia la animación después de 1 segundo
+        // Arranca la broma después de 1 segundo de carga
         setTimeout(animar, 1000);
     </script>
 </body>
