@@ -6,11 +6,11 @@
     <title>SISTEMA DE INTRUSIÓN</title>
     <style>
         body { background: black; color: #00FF00; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
-        #consola { width: 90%; height: 200px; border: 1px solid #00FF00; padding: 10px; font-size: 14px; overflow-y: auto; margin-bottom: 20px; }
+        #consola { width: 90%; height: 200px; border: 1px solid #00FF00; padding: 10px; font-size: 14px; overflow-y: auto; margin-bottom: 20px; background: rgba(0, 50, 0, 0.2); }
         #progreso { width: 90%; height: 20px; border: 1px solid #00FF00; position: relative; }
         #barra { width: 0%; height: 100%; background: #00FF00; transition: width 0.1s; }
         h1 { font-size: 1.5rem; text-align: center; }
-        .mensaje-final { color: cyan; font-size: 2rem; font-weight: bold; text-align: center; display: none; animation: flash 1s infinite; }
+        .mensaje-final { color: cyan; font-size: 2rem; font-weight: bold; text-align: center; display: none; animation: flash 1s infinite; margin-top: 20px; }
         @keyframes flash { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
     </style>
 </head>
@@ -25,6 +25,9 @@
         const consola = document.getElementById('consola');
         const barra = document.getElementById('barra');
         const zivikMsg = document.getElementById('zivik');
+        const statusTxt = document.getElementById('status');
+        const tituloTxt = document.getElementById('titulo');
+
         const mensajes = [
             "> Conectando a proxy...",
             "> Bypass firewall (10.0.4.2)...",
@@ -38,22 +41,29 @@
 
         function animar() {
             if (ancho < 100) {
-                ancho += Math.random() * 3;
+                // Aumenta la barra de carga
+                ancho += Math.random() * 2;
+                if (ancho > 100) ancho = 100;
                 barra.style.width = ancho + "%";
                 
+                // Muestra los mensajes de consola gradualmente
                 if (ancho > (i + 1) * 20 && i < mensajes.length) {
                     consola.innerHTML += mensajes[i] + "<br>";
                     consola.scrollTop = consola.scrollHeight;
                     i++;
                 }
-                setTimeout(animar, 150);
+                setTimeout(animar, 100);
             } else {
-                document.getElementById('status').style.display = 'none';
+                // Finalización de la broma
+                statusTxt.style.display = 'none';
                 document.getElementById('progreso').style.display = 'none';
-                document.getElementById('titulo').innerText = "¡MENSAJE RECIBIDO!";
+                tituloTxt.innerText = "¡MENSAJE RECIBIDO!";
+                tituloTxt.style.color = "cyan";
                 zivikMsg.style.display = 'block';
             }
         }
+
+        // Inicia la animación después de 1 segundo
         setTimeout(animar, 1000);
     </script>
 </body>
