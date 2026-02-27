@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEMA DE INTRUSIÓN</title>
+    <style>
+        body { background: black; color: #00FF00; font-family: 'Courier New', monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden; }
+        #consola { width: 90%; height: 200px; border: 1px solid #00FF00; padding: 10px; font-size: 14px; overflow-y: auto; margin-bottom: 20px; }
+        #progreso { width: 90%; height: 20px; border: 1px solid #00FF00; position: relative; }
+        #barra { width: 0%; height: 100%; background: #00FF00; transition: width 0.1s; }
+        h1 { font-size: 1.5rem; text-align: center; }
+        .mensaje-final { color: cyan; font-size: 2rem; font-weight: bold; text-align: center; display: none; animation: flash 1s infinite; }
+        @keyframes flash { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <h1 id="titulo">[ INTRUSIÓN EN CURSO ]</h1>
+    <div id="consola"></div>
+    <div id="progreso"><div id="barra"></div></div>
+    <p id="status">Buscando vulnerabilidades...</p>
+    <div id="zivik" class="mensaje-final">Zivik pega una retri bro</div>
+
+    <script>
+        const consola = document.getElementById('consola');
+        const barra = document.getElementById('barra');
+        const zivikMsg = document.getElementById('zivik');
+        const mensajes = [
+            "> Conectando a proxy...",
+            "> Bypass firewall (10.0.4.2)...",
+            "> Inyectando payload SQL...",
+            "> Obteniendo permisos de Root...",
+            "> Acceso total concedido."
+        ];
+        
+        let i = 0;
+        let ancho = 0;
+
+        function animar() {
+            if (ancho < 100) {
+                ancho += Math.random() * 3;
+                barra.style.width = ancho + "%";
+                
+                if (ancho > (i + 1) * 20 && i < mensajes.length) {
+                    consola.innerHTML += mensajes[i] + "<br>";
+                    consola.scrollTop = consola.scrollHeight;
+                    i++;
+                }
+                setTimeout(animar, 150);
+            } else {
+                document.getElementById('status').style.display = 'none';
+                document.getElementById('progreso').style.display = 'none';
+                document.getElementById('titulo').innerText = "¡MENSAJE RECIBIDO!";
+                zivikMsg.style.display = 'block';
+            }
+        }
+        setTimeout(animar, 1000);
+    </script>
+</body>
+</html>
